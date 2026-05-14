@@ -1,0 +1,35 @@
+
+{
+    "name": "postgres-cdc-users-source",
+    "config": {
+        "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+        "tasks.max": "1",
+
+        "database.hostname": "postgres",
+        "database.port": "5432",
+        "database.user": "postgres",
+        "database.password": "postgres",
+        "database.dbname": "testdb",
+
+        "topic.prefix": "postgres",
+        "schema.include.list": "public",
+        "table.include.list": "public.users",
+
+        "plugin.name": "pgoutput",
+        "slot.name": "users_slot",
+        "publication.name": "users_publication",
+        "publication.autocreate.mode": "filtered",
+
+        "snapshot.mode": "initial",
+
+        "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+        "key.converter.schemas.enable": "true",
+        "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+        "value.converter.schemas.enable": "true",
+
+        "transforms": "unwrap",
+        "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
+        "transforms.unwrap.drop.tombstones": "false",
+        "transforms.unwrap.delete.handling.mode": "drop"
+    }
+}

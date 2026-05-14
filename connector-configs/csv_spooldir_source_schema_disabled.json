@@ -1,0 +1,29 @@
+{
+  "name": "csv-spooldir-source-schema-disabled",
+  "config": {
+    "connector.class": "com.github.jcustenborder.kafka.connect.spooldir.SpoolDirCsvSourceConnector",
+    "tasks.max": "1",
+
+    "input.path": "/spooldir/input",
+    "input.file.pattern": ".*\\.csv",
+    "finished.path": "/spooldir/finished",
+    "error.path": "/spooldir/error",
+
+    "topic": "spooldir-csv-topic",
+    "empty.poll.wait.ms": "30000",
+
+    "csv.first.row.as.header": "true",
+    "schema.generation.enabled": "false",
+
+    "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "key.converter.schemas.enable": "false",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable": "true",
+
+    "key.schema": "{\"name\":\"com.example.UserKey\",\"type\":\"STRUCT\",\"isOptional\":false,\"fieldSchemas\":{\"id\":{\"type\":\"INT64\",\"isOptional\":false}}}",
+    "value.schema": "{\"name\":\"com.example.User\",\"type\":\"STRUCT\",\"isOptional\":false,\"fieldSchemas\":{\"id\":{\"type\":\"INT64\",\"isOptional\":false},\"first_name\":{\"type\":\"STRING\",\"isOptional\":false},\"last_name\":{\"type\":\"STRING\",\"isOptional\":false},\"email\":{\"type\":\"STRING\",\"isOptional\":false},\"gender\":{\"type\":\"STRING\",\"isOptional\":true},\"ip_address\":{\"type\":\"STRING\",\"isOptional\":true},\"last_login\":{\"type\":\"STRING\",\"isOptional\":true},\"account_balance\":{\"type\":\"FLOAT64\",\"isOptional\":true},\"country\":{\"type\":\"STRING\",\"isOptional\":true},\"favorite_color\":{\"type\":\"STRING\",\"isOptional\":true}}}",
+
+    "cleanup.policy": "MOVE",
+    "halt.on.error": "false"
+  }
+}

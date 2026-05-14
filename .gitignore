@@ -1,0 +1,5 @@
+kafka-connect-plugins/
+.claude/
+.omc/
+spooldir/
+data/
